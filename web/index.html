@@ -289,6 +289,120 @@ button:focus-visible {
   padding: 9px 12px;
 }
 
+
+/* Outline câu hỏi bên trái */
+#outline {
+  position: fixed;
+  left: max(16px, calc((100vw - 820px) / 2 - 230px));
+  top: 28px;
+  width: 200px;
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  padding: 16px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  z-index: 20;
+}
+#outline[hidden] { display: none !important; }
+#outline h2 {
+  font-size: .98rem;
+  margin: 0 0 10px;
+}
+#outline-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#outline-list li { margin: 4px 0; }
+#outline-list a {
+  display: block;
+  font-weight: 700;
+  padding: 7px 9px;
+  border-radius: 7px;
+  color: #334155;
+  font-size: .9rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+#outline-list a:hover,
+#outline-list a:focus-visible {
+  color: var(--primary-dark);
+  background: #e8f0fc;
+  outline: none;
+}
+#outline-list a.active {
+  color: var(--primary-dark);
+  background: #e8f0fc;
+  font-weight: 700;
+}
+#guide-button {
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: 50;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border-radius: 999px;
+  box-shadow: 0 5px 18px rgba(25, 69, 128, .28);
+}
+#guide-dialog {
+  width: min(680px, calc(100vw - 28px));
+  max-width: 680px;
+  max-height: 85vh;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  overflow: visible;
+}
+#guide-dialog::backdrop {
+  background: rgba(15, 23, 42, .52);
+  backdrop-filter: blur(2px);
+}
+#guide-dialog .guide-card {
+  position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 26px 28px;
+}
+#guide-close {
+  display: block;
+  position: static;
+  width: auto;
+  padding: 9px 18px;
+  margin: 20px 0 0 auto;
+  border-radius: 8px;
+}
+@media (max-width: 1250px) {
+  #outline {
+    left: 12px;
+    width: 180px;
+  }
+  body.exam-open { margin-left: 205px; }
+}
+@media (max-width: 850px) {
+  #outline {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin: 0 0 18px;
+  }
+  body { margin: 0 auto; }
+  #outline-list {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  #outline-list li { flex: 0 0 auto; }
+}
+
 /* Màn hình điện thoại */
 @media (max-width: 600px) {
   body {
@@ -325,7 +439,10 @@ button:focus-visible {
 
   #f,
   #msg,
-  #nop-bai {
+  #nop-bai,
+  #guide-button,
+  #guide-dialog,
+  #outline {
     display: none !important;
   }
 
@@ -354,31 +471,76 @@ button:focus-visible {
 <body>
 <h1>Mở đề của bạn</h1>
 <form id="f">
-<label for="sv">Mã số sinh viên</label>
+<label for="sv">Mã số dự thi</label>
 <input id="sv" required autocomplete="off">
 <label for="pw">Mật khẩu đề</label>
 <input id="pw" type="password" required autocomplete="off">
 <button>Mở đề</button>
 </form>
 <p id="msg" role="status"></p>
-<section class="card" id="nop-bai" data-outline="Cách nộp bài">
-  <h2>Cách nộp bài</h2>
-  <p>Nộp một file Word hoặc PDF, đặt tên <b>MaSV_HoTen</b>. Đầu file, dán ảnh chụp dòng "Đề của …" hiện ra sau khi mở
-    đề. Sau đó trình bày theo thứ tự câu, mỗi câu gồm:</p>
-  <ol>
-    <li><b>Ảnh 1 – Câu lệnh:</b> chụp câu lệnh cuối cùng bạn đã gửi cho AI.</li>
-    <li><b>Ảnh 2 – Kết quả:</b> chụp câu trả lời của AI cho câu lệnh đó.</li>
-    <li><b>Nhận xét:</b> gõ 2–3 dòng dưới ảnh, trả lời phần "Kiểm tra" của câu.</li>
-  </ol>
-  <p>Mỗi câu tối đa 3 ảnh; ảnh thứ ba chỉ dùng khi nội dung dài hoặc đề yêu cầu so sánh hai kết quả. Câu trò chuyện
-    nhiều lượt được nộp tối đa 5 ảnh. Câu tạo áp phích hoặc bài trình chiếu thì nộp kèm tệp gốc.</p>
-  <p>Ảnh phải đọc rõ chữ, thấy tên công cụ AI, cắt bỏ phần thừa và che thông tin cá nhân. Không chụp màn hình bằng điện
-    thoại. Giữ lại các cuộc trò chuyện với AI để mở ra khi được yêu cầu.</p>
-  <p>Chụp nhanh: Windows nhấn <b>Windows + Shift + S</b>, máy Mac nhấn <b>Command + Shift + 4</b>. Chụp và dán vào file
-    ngay khi làm xong từng câu.</p>
-</section>
+<aside id="outline" aria-label="Câu hỏi" hidden>
+  <h2>Câu hỏi</h2>
+  <nav><ul id="outline-list"></ul></nav>
+</aside>
+
+<button id="guide-button" type="button" aria-haspopup="dialog" aria-controls="guide-dialog">
+  <span aria-hidden="true">📋</span> Hướng dẫn nộp bài
+</button>
+
+<dialog id="guide-dialog" aria-labelledby="guide-title">
+  <section class="card guide-card" id="nop-bai" data-outline="Cách nộp bài">
+    <h2 id="guide-title">Cách nộp bài</h2>
+    <p>Nộp một file Word hoặc PDF, đặt tên <b>MaSV_HoTen</b>. Đầu file, dán ảnh chụp dòng "Đề của …" hiện ra sau khi mở
+      đề. Sau đó trình bày theo thứ tự câu, mỗi câu gồm:</p>
+    <ol>
+      <li><b>Ảnh 1 – Câu lệnh:</b> chụp câu lệnh cuối cùng bạn đã gửi cho AI.</li>
+      <li><b>Ảnh 2 – Kết quả:</b> chụp câu trả lời của AI cho câu lệnh đó.</li>
+      <li><b>Nhận xét:</b> gõ 2–3 dòng dưới ảnh, trả lời phần "Kiểm tra" của câu.</li>
+    </ol>
+    <p>Mỗi câu tối đa 3 ảnh; ảnh thứ ba chỉ dùng khi nội dung dài hoặc đề yêu cầu so sánh hai kết quả. Câu trò chuyện
+      nhiều lượt được nộp tối đa 5 ảnh. Câu tạo áp phích hoặc bài trình chiếu thì nộp kèm tệp gốc.</p>
+    <p>Ảnh phải đọc rõ chữ, thấy tên công cụ AI, cắt bỏ phần thừa và che thông tin cá nhân. Không chụp màn hình bằng điện
+      thoại. Giữ lại các cuộc trò chuyện với AI để mở ra khi được yêu cầu.</p>
+    <p>Chụp nhanh: Windows nhấn <b>Windows + Shift + S</b>, máy Mac nhấn <b>Command + Shift + 4</b>. Chụp và dán vào file
+      ngay khi làm xong từng câu.</p>
+    <button id="guide-close" type="button" aria-label="Đóng hướng dẫn">Đóng ✕</button>
+  </section>
+</dialog>
 <div id="de"></div>
 <script>
+
+const guideDialog = document.getElementById('guide-dialog');
+document.getElementById('guide-button').addEventListener('click', () => guideDialog.showModal());
+document.getElementById('guide-close').addEventListener('click', () => guideDialog.close());
+guideDialog.addEventListener('click', e => {
+  if (e.target === guideDialog) guideDialog.close();
+});
+
+function updateOutline() {
+  const list = document.getElementById('outline-list');
+  list.replaceChildren();
+  const sections = [...de.querySelectorAll(':scope > section[data-outline]')];
+  if (!sections.length) {
+    const item = document.createElement('li');
+    item.textContent = 'Chưa có câu hỏi.';
+    list.append(item);
+    return;
+  }
+  sections.forEach((section, index) => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '#' + section.id;
+    link.textContent = section.dataset.outline || ('Câu ' + (index + 1));
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      section.scrollIntoView({behavior: 'smooth', block: 'start'});
+      history.replaceState(null, '', '#' + section.id);
+    });
+    item.append(link);
+    list.append(item);
+  });
+}
+
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const openExam = async () => {
   msg.textContent = 'Đang mở…'; de.textContent = '';
@@ -437,6 +599,9 @@ const openExam = async () => {
     }
     de.append(card);
   }
+  updateOutline();
+  document.getElementById('outline').hidden = picked.length === 0;
+  document.body.classList.add('exam-open');
   msg.textContent = ''; f.hidden = true;
 };
 f.onsubmit = e => {
