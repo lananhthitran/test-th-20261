@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mở đề</title>
+<style>
+
+:root {
+  color-scheme: light;
+  --primary: #2457a7;
+  --primary-dark: #194580;
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --success: #15803d;
+  --shadow: 0 8px 28px rgba(30, 58, 100, .07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 48px 20px 72px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Tiêu đề */
+h1 {
+  font-size: clamp(1.8rem, 5vw, 2.35rem);
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -.7px;
+  color: #17345f;
+  margin: 0 0 10px;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 4px;
+  margin-top: 18px;
+}
+
+h2 {
+  color: #1e416f;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  margin: 0 0 16px;
+  font-weight: 700;
+}
+
+p {
+  margin: 12px 0;
+}
+
+b, strong {
+  color: #1e416f;
+}
+
+/* Form mở đề */
+#f {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  margin: 28px 0 18px;
+  box-shadow: var(--shadow);
+}
+
+label {
+  display: block;
+  font-size: .92rem;
+  font-weight: 650;
+  color: #334155;
+  margin-bottom: 7px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+input:hover {
+  border-color: #94a3b8;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(36, 87, 167, .13);
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 9px;
+  background: var(--primary);
+  color: white;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+
+button:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 5px 14px rgba(36, 87, 167, .2);
+}
+
+button:active {
+  transform: scale(.99);
+}
+
+button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* Thông báo */
+#msg {
+  min-height: 24px;
+  margin: 12px 2px;
+  font-size: .94rem;
+  font-weight: 550;
+  color: var(--primary);
+}
+
+#msg:empty {
+  display: none;
+}
+
+/* Các khối nội dung */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin: 22px 0;
+  overflow-wrap: anywhere;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card ol {
+  padding-left: 24px;
+}
+
+.card li {
+  padding-left: 4px;
+  margin: 9px 0;
+}
+
+.card img,
+.card video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 16px auto;
+  border-radius: 9px;
+}
+
+.card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: .95rem;
+}
+
+.card th,
+.card td {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.card th {
+  background: #eff4fb;
+  color: #1e416f;
+}
+
+.card pre {
+  padding: 16px;
+  background: #f1f5f9;
+  border-radius: 9px;
+  overflow-x: auto;
+  font-size: .9rem;
+}
+
+.card code {
+  font-family: "Cascadia Code", Consolas, monospace;
+}
+
+.card a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+/* Khu vực đề thi */
+#de {
+  margin-top: 30px;
+}
+
+#de > h2 {
+  padding: 18px 22px;
+  background: #e8f0fc;
+  border: 1px solid #d5e3f8;
+  border-radius: 12px;
+  color: #194580;
+  font-size: 1.35rem;
+}
+
+#de > section {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 25px 28px;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+#de > section h2 {
+  border-bottom: 2px solid #e8eef7;
+  padding-bottom: 13px;
+  margin-bottom: 20px;
+}
+
+#de > section img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 16px auto;
+  border-radius: 9px;
+}
+
+#de > section pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 15px;
+  border-radius: 8px;
+  background: #f1f5f9;
+}
+
+#de > section table {
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+#de > section th,
+#de > section td {
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+}
+
+/* Màn hình điện thoại */
+@media (max-width: 600px) {
+  body {
+    padding: 28px 14px 48px;
+  }
+
+  #f {
+    padding: 20px;
+    margin-top: 22px;
+  }
+
+  .card,
+  #de > section {
+    padding: 19px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+  }
+}
+
+/* In đề */
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+    background: white;
+    color: black;
+  }
+
+  #f,
+  #msg,
+  #nop-bai {
+    display: none !important;
+  }
+
+  #de > h2 {
+    background: white;
+    border: none;
+  }
+
+  #de > section {
+    box-shadow: none;
+    border: none;
+    padding: 10px 0;
+    break-inside: auto;
+  }
+
+  #de > section h2 {
+    break-after: avoid;
+  }
+
+  a {
+    color: black;
+  }
+}
+</style>
+</head>
+<body>
+<h1>Mở đề của bạn</h1>
+<form id="f">
+<label for="sv">Mã số sinh viên</label>
+<input id="sv" required autocomplete="off">
+<label for="pw">Mật khẩu đề</label>
+<input id="pw" type="password" required autocomplete="off">
+<button>Mở đề</button>
+</form>
+<p id="msg" role="status"></p>
+<section class="card" id="nop-bai" data-outline="Cách nộp bài">
+  <h2>Cách nộp bài</h2>
+  <p>Nộp một file Word hoặc PDF, đặt tên <b>MaSV_HoTen</b>. Đầu file, dán ảnh chụp dòng "Đề của …" hiện ra sau khi mở
+    đề. Sau đó trình bày theo thứ tự câu, mỗi câu gồm:</p>
+  <ol>
+    <li><b>Ảnh 1 – Câu lệnh:</b> chụp câu lệnh cuối cùng bạn đã gửi cho AI.</li>
+    <li><b>Ảnh 2 – Kết quả:</b> chụp câu trả lời của AI cho câu lệnh đó.</li>
+    <li><b>Nhận xét:</b> gõ 2–3 dòng dưới ảnh, trả lời phần "Kiểm tra" của câu.</li>
+  </ol>
+  <p>Mỗi câu tối đa 3 ảnh; ảnh thứ ba chỉ dùng khi nội dung dài hoặc đề yêu cầu so sánh hai kết quả. Câu trò chuyện
+    nhiều lượt được nộp tối đa 5 ảnh. Câu tạo áp phích hoặc bài trình chiếu thì nộp kèm tệp gốc.</p>
+  <p>Ảnh phải đọc rõ chữ, thấy tên công cụ AI, cắt bỏ phần thừa và che thông tin cá nhân. Không chụp màn hình bằng điện
+    thoại. Giữ lại các cuộc trò chuyện với AI để mở ra khi được yêu cầu.</p>
+  <p>Chụp nhanh: Windows nhấn <b>Windows + Shift + S</b>, máy Mac nhấn <b>Command + Shift + 4</b>. Chụp và dán vào file
+    ngay khi làm xong từng câu.</p>
+</section>
+<div id="de"></div>
+<script>
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const openExam = async () => {
+  msg.textContent = 'Đang mở…'; de.textContent = '';
+  let file;
+  try {
+    const r = await fetch('de.json', {cache: 'no-store'});
+    if (!r.ok) throw 0;
+    file = await r.json();
+  } catch { msg.textContent = 'Không tải được de.json. Hãy thử tải lại trang.'; return; }
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw.value.trim()), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    {name: 'PBKDF2', salt: bytes(file.salt), iterations: 600000, hash: 'SHA-256'},
+    base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  let bank;
+  try {
+    const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: bytes(file.iv)}, key, bytes(file.data));
+    bank = JSON.parse(new TextDecoder().decode(plain));
+  } catch { msg.textContent = 'Mật khẩu không đúng. Hãy kiểm tra và nhập lại.'; return; }
+  const id = sv.value.trim().toUpperCase();
+  const ranked = await Promise.all(bank.questions.map(async q => {
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id + '\n' + q.id));
+    return {q, h: Array.from(new Uint8Array(h), x => x.toString(16).padStart(2, '0')).join('')};
+  }));
+  ranked.sort((x, y) => x.h < y.h ? -1 : 1);
+  const num = x => Number(x.q.id.match(/\d+/)[0]);
+  const seen = new Set();
+  const picked = ranked
+    .filter(x => !seen.has(num(x)) && seen.add(num(x)))
+    .sort((x, y) => num(x) - num(y));
+  const title = document.createElement('h2');
+  title.textContent = 'Đề của ' + id;
+  de.append(title);
+  for (const [i, {q}] of picked.entries()) {
+    const box = document.createElement('template');
+    box.innerHTML = q.html;
+    const card = box.content.querySelector('section');
+    card.id = 'c' + (i + 1);
+    card.dataset.outline = 'Câu ' + (i + 1);
+    const h = card.querySelector('h2');
+    if (h) h.textContent = h.textContent.replace(/Câu\s*\d*/, 'Câu ' + (i + 1));
+    for (const att of q.files) {
+      const nodes = [...card.querySelectorAll('[src], [href]')].filter(n =>
+        [att.name, encodeURI(att.name)].includes(n.getAttribute('src') ?? n.getAttribute('href')));
+      if (!nodes.length) continue;
+      try {
+        const r = await fetch('files/' + att.file);
+        if (!r.ok) throw 0;
+        const buf = new Uint8Array(await r.arrayBuffer());
+        const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: buf.slice(0, 12)}, key, buf.slice(12));
+        const url = URL.createObjectURL(new Blob([plain], {type: att.type}));
+        for (const n of nodes) {
+          if (n.hasAttribute('src')) n.setAttribute('src', url);
+          else { n.setAttribute('href', url); n.setAttribute('download', att.name); }
+        }
+      } catch { for (const n of nodes) n.title = 'Không tải được ' + att.name; }
+    }
+    de.append(card);
+  }
+  msg.textContent = ''; f.hidden = true;
+};
+f.onsubmit = e => {
+  e.preventDefault();
+  openExam().catch(err => { de.textContent = ''; msg.textContent = 'Lỗi khi mở đề: ' + err.message; });
+};
+</script>
+</body>
+</html>
